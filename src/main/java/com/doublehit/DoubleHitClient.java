@@ -14,14 +14,8 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * Press P to turn Double Hit on/off. While it is on, every left-click hit on an
- * entity is followed by a second hit on the same entity after DELAY_TICKS ticks
- * (1 tick = 50 ms; 0 = the very next tick).
- */
 public class DoubleHitClient implements ClientModInitializer {
-    /** Ticks to wait before the second hit. Change this number to taste. */
-    private static final int DELAY_TICKS = 1.;
+    private static final int DELAY_TICKS = 1;
 
     private static KeyBinding toggleKey;
     private static boolean enabled = false;
@@ -36,7 +30,6 @@ public class DoubleHitClient implements ClientModInitializer {
         toggleKey = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.doublehit.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
 
-        // Called whenever the player attacks an entity.
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (enabled && world.isClient() && !sendingSecondHit) {
                 pendingTarget = entity;
@@ -66,7 +59,7 @@ public class DoubleHitClient implements ClientModInitializer {
         pendingTarget = null;
         if (client.player == null || client.interactionManager == null) return;
         if (!target.isAlive() || target.isRemoved()) return;
-        if (client.player.squaredDistanceTo(target) > 36.0) return; // too far, skip
+        if (client.player.squaredDistanceTo(target) > 36.0) return;
 
         sendingSecondHit = true;
         try {
