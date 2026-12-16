@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "doublehit",
+  "version": "${version}",
+  "name": "Double Hit",
+  "description": "Toggle with a key. While on, one click on a target sends two hits.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.doublehit.DoubleHitClient"] },
+  "depends": { "fabricloader": ">=0.18.0", "fabric-api": "*", "minecraft": "1.21.11", "java": ">=21" }
+}
