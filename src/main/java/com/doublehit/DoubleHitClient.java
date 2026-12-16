@@ -21,13 +21,13 @@ import org.lwjgl.glfw.GLFW;
  */
 public class DoubleHitClient implements ClientModInitializer {
     /** Ticks to wait before the second hit. Change this number to taste. */
-    private static final int DELAY_TICKS = 12;
+    private static final int DELAY_TICKS = 0.;
 
     private static KeyBinding toggleKey;
     private static boolean enabled = false;
 
     private static Entity pendingTarget = null;
-    private static int pendingTicks = 0;
+    private static int pendingTicks = 1;
     private static boolean sendingSecondHit = false;
 
     @Override
