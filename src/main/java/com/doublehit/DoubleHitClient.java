@@ -15,13 +15,13 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class DoubleHitClient implements ClientModInitializer {
-    private static final int DELAY_TICKS = 1;
+    private static final int DELAY_TICKS = 5;
 
     private static KeyBinding toggleKey;
     private static boolean enabled = false;
 
     private static Entity pendingTarget = null;
-    private static int pendingTicks = 0;
+    private static int pendingTicks = 1;
     private static boolean sendingSecondHit = false;
 
     @Override
